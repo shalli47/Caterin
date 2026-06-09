@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuxeFeast Catering – Exquisite Dining Experiences</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D78C;
+    --gold-dark: #8A6A1F;
+    --cream: #FBF7EF;
+    --cream-dark: #F2EBD9;
+    --charcoal: #1A1814;
+    --charcoal-mid: #2E2B24;
+    --text-body: #4A4540;
+    --text-muted: #7A7260;
+    --white: #FFFFFF;
+    --red-accent: #B03A2E;
+    --green-accent: #2D6A4F;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--charcoal);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+    background: rgba(26,24,20,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+  .nav-logo span { color: var(--cream); font-style: italic; }
+
+  .nav-links {
+    display: flex; gap: 0; list-style: none;
+  }
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 0.5rem 1.1rem;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--charcoal) !important;
+    font-weight: 500 !important;
+    padding: 0.5rem 1.2rem !important;
+    border-radius: 4px !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--charcoal) !important; }
+
+  /* ─── PAGES ─── */
+  .page { display: none; min-height: 100vh; padding-top: 70px; }
+  .page.active { display: block; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: calc(100vh - 70px);
+    background:
+      linear-gradient(to bottom, rgba(26,24,20,0.55) 0%, rgba(26,24,20,0.8) 100%),
+      url('https://images.unsplash.com/photo-1555244162-803834f70033?w=1600&q=80') center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .hero-inner { max-width: 720px; }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.08;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: rgba(251,247,239,0.75);
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.85rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border: none; border-radius: 4px;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-gold { background: var(--gold); color: var(--charcoal); }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 1.5px solid rgba(251,247,239,0.4);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 5rem 2rem; }
+
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  .section-header { margin-bottom: 3.5rem; }
+
+  .divider {
+    width: 48px; height: 2px;
+    background: var(--gold);
+    margin: 1rem 0;
+  }
+
+  /* ─── HOME FEATURES ─── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .feature-card {
+    background: var(--charcoal-mid);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 8px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .feature-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+
+  .feature-icon {
+    font-size: 2.5rem; margin-bottom: 1.25rem;
+  }
+
+  .feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--cream); margin-bottom: 0.75rem;
+  }
+
+  .feature-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; }
+
+  /* ─── ABOUT ─── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center; max-width: 1100px; margin: 0 auto;
+  }
+
+  .about-img {
+    border-radius: 8px;
+    height: 480px;
+    background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80') center/cover no-repeat;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    border: 2px solid rgba(201,168,76,0.3);
+    border-radius: 8px;
+    pointer-events: none;
+  }
+
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem;
+  }
+
+  .stat {
+    background: var(--charcoal-mid);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 6px; padding: 1.25rem;
+    text-align: center;
+  }
+  .stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 800; color: var(--gold);
+  }
+  .stat .label { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+  /* ─── SERVICES ─── */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem; max-width: 1100px; margin: 0 auto;
+  }
+
+  .service-card {
+    background: var(--charcoal-mid);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 8px; overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .service-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+
+  .service-img {
+    height: 200px; background-size: cover; background-position: center;
+  }
+
+  .service-body { padding: 1.75rem; }
+  .service-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--cream); margin-bottom: 0.65rem;
+  }
+  .service-body p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
+  .service-tag {
+    display: inline-block; margin-top: 1rem;
+    font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); background: rgba(201,168,76,0.12);
+    padding: 4px 10px; border-radius: 3px;
+  }
+
+  /* ─── MENU ─── */
+  .menu-page { background: var(--charcoal); }
+
+  .menu-section { max-width: 1100px; margin: 0 auto; padding: 4rem 0; }
+  .menu-section + .menu-section {
+    border-top: 1px solid rgba(201,168,76,0.12);
+  }
+
+  .menu-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .menu-card {
+    background: var(--charcoal-mid);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 8px; padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .menu-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+
+  .menu-card-badge {
+    display: inline-block;
+    font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); background: rgba(201,168,76,0.1);
+    padding: 3px 10px; border-radius: 3px; margin-bottom: 1rem;
+  }
+
+  .menu-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; color: var(--cream); margin-bottom: 0.5rem;
+  }
+
+  .menu-card .price {
+    font-size: 1.5rem; font-weight: 600;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+
+  .menu-card ul { list-style: none; }
+  .menu-card ul li {
+    font-size: 0.88rem; color: var(--text-muted);
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.07);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .menu-card ul li:last-child { border-bottom: none; }
+  .menu-card ul li::before { content: '✦'; color: var(--gold); font-size: 0.5rem; flex-shrink: 0; }
+
+  .menu-card .order-btn {
+    display: block; width: 100%; margin-top: 1.5rem;
+    background: transparent; border: 1.5px solid var(--gold);
+    color: var(--gold); font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 0.7rem; border-radius: 4px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .menu-card .order-btn:hover { background: var(--gold); color: var(--charcoal); }
+
+  /* Combos grid */
+  .combos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem; margin-top: 2rem;
+  }
+  .combo-item {
+    background: var(--charcoal-mid);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 6px; padding: 1rem 1.2rem;
+    font-size: 0.88rem; color: var(--text-muted);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .combo-item:hover { border-color: var(--gold); color: var(--cream); }
+  .combo-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold); display: block; margin-bottom: 4px;
+  }
+
+  /* Bulk meals */
+  .bulk-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+  .bulk-card {
+    background: var(--charcoal-mid);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 8px; overflow: hidden;
+  }
+  .bulk-header {
+    background: linear-gradient(135deg, rgba(201,168,76,0.25), rgba(201,168,76,0.05));
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 1.5rem 2rem;
+  }
+  .bulk-header h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--cream);
+  }
+  .bulk-header span { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; display: block; }
+  .bulk-body { padding: 1.5rem 2rem; }
+  .bulk-body ul { list-style: none; }
+  .bulk-body ul li {
+    font-size: 0.88rem; color: var(--text-muted);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.07);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .bulk-body ul li:last-child { border-bottom: none; }
+  .bulk-body ul li::before { content: '▸'; color: var(--gold); flex-shrink: 0; }
+
+  /* ─── TRAINING ─── */
+  .training-hero {
+    background:
+      linear-gradient(to bottom, rgba(26,24,20,0.7), rgba(26,24,20,0.92)),
+      url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600&q=80') center/cover no-repeat;
+    padding: 6rem 2rem;
+    text-align: center;
+  }
+
+  .training-modules {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem; max-width: 1100px; margin: 3rem auto 0;
+  }
+
+  .module-card {
+    background: var(--charcoal-mid);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 8px; padding: 2rem;
+    display: flex; gap: 1.25rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .module-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+
+  .module-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; color: rgba(201,168,76,0.25);
+    font-weight: 800; line-height: 1;
+    flex-shrink: 0;
+  }
+  .module-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .module-card p { font-size: 0.86rem; color: var(--text-muted); line-height: 1.6; }
+
+  .training-cta {
+    max-width: 1100px; margin: 4rem auto 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 12px; padding: 3rem;
+    display: flex; gap: 3rem; align-items: center; justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .training-cta h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem; color: var(--cream);
+  }
+  .training-cta p { color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem; max-width: 400px; }
+
+  /* ─── CONTACT ─── */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem;
+    max-width: 1100px; margin: 0 auto; align-items: start;
+  }
+
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--cream); margin-bottom: 1rem;
+  }
+  .contact-info p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+  .contact-detail {
+    display: flex; align-items: center; gap: 1rem;
+    margin-top: 1.5rem; padding: 1rem 1.25rem;
+    background: var(--charcoal-mid);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 6px;
+  }
+  .contact-detail .icon { font-size: 1.5rem; flex-shrink: 0; }
+  .contact-detail .cd-label { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+  .contact-detail .cd-val { font-size: 0.9rem; color: var(--cream); margin-top: 2px; }
+
+  .social-links { display: flex; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap; }
+  .social-link {
+    display: flex; align-items: center; gap: 8px;
+    padding: 0.6rem 1rem;
+    background: var(--charcoal-mid);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 5px;
+    color: var(--cream); text-decoration: none;
+    font-size: 0.82rem; font-weight: 500;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .social-link:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); color: var(--gold); }
+
+  /* Form */
+  .contact-form {
+    background: var(--charcoal-mid);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 10px; padding: 2.5rem;
+  }
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .contact-form .form-sub {
+    font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label {
+    display: block; font-size: 0.78rem; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(26,24,20,0.7);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 5px;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.75rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group select option { background: var(--charcoal); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--charcoal);
+    border: none;
+    padding: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    border-radius: 5px; cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+  }
+  .submit-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ─── ORDER MODAL ─── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.85);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--charcoal-mid);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 12px;
+    width: 100%; max-width: 560px;
+    padding: 2.5rem;
+    transform: translateY(20px); transition: transform 0.25s;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--cream); margin-bottom: 0.4rem;
+  }
+  .modal .modal-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2rem; }
+
+  .modal-close {
+    position: absolute; top: 1rem; right: 1.5rem;
+    background: none; border: none; color: var(--text-muted);
+    font-size: 1.5rem; cursor: pointer; transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--gold); }
+  .modal { position: relative; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal-mid);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+  }
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: var(--gold); margin-bottom: 1rem;
+  }
+  footer p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+
+  /* ─── UTIL ─── */
+  .centered { text-align: center; }
+  .max-w { max-width: 1100px; margin: 0 auto; }
+
+  .success-msg {
+    display: none;
+    background: rgba(45,106,79,0.2);
+    border: 1px solid rgba(45,106,79,0.5);
+    color: #6fcf97;
+    border-radius: 6px;
+    padding: 0.9rem 1.2rem;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  /* ─── HAMBURGER ─── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px; height: 40px;
+    background: none; border: none;
+    cursor: pointer; padding: 4px;
+    border-radius: 4px;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .hamburger:hover { background: rgba(201,168,76,0.1); }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--cream);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s, width 0.3s;
+    transform-origin: center;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Mobile drawer */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: rgba(22,20,16,0.98);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    z-index: 999;
+    padding: 1rem 0 1.5rem;
+    transform: translateY(-8px);
+    opacity: 0;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    pointer-events: none;
+  }
+  .mobile-nav.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+  .mobile-nav ul {
+    list-style: none;
+    padding: 0 1.5rem;
+  }
+  .mobile-nav ul li { border-bottom: 1px solid rgba(201,168,76,0.08); }
+  .mobile-nav ul li:last-child { border-bottom: none; }
+  .mobile-nav ul a {
+    display: block;
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.95rem 0.5rem;
+    transition: color 0.2s;
+  }
+  .mobile-nav ul a:hover { color: var(--gold); }
+  .mobile-nav .mobile-order {
+    margin: 1.25rem 1.5rem 0;
+    display: block;
+    background: var(--gold);
+    color: var(--charcoal);
+    text-align: center;
+    padding: 0.9rem;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .mobile-nav .mobile-order:hover { background: var(--gold-light); }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-nav { display: block; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .training-cta { flex-direction: column; gap: 1.5rem; }
+    .about-img { height: 280px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">LuxeFeast<span> Catering</span></div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+    <li><a href="#" onclick="showPage('about'); return false;">About Us</a></li>
+    <li><a href="#" onclick="showPage('services'); return false;">Our Services</a></li>
+    <li><a href="#" onclick="showPage('menu'); return false;">Our Menu</a></li>
+    <li><a href="#" onclick="showPage('training'); return false;">Training</a></li>
+    <li><a href="#" onclick="showPage('contact'); return false;">Contact Us</a></li>
+    <li><a href="#" class="nav-cta" onclick="openOrder(); return false;">Order Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV DRAWER -->
+<div class="mobile-nav" id="mobile-nav">
+  <ul>
+    <li><a href="#" onclick="mobileNav('home'); return false;">Home</a></li>
+    <li><a href="#" onclick="mobileNav('about'); return false;">About Us</a></li>
+    <li><a href="#" onclick="mobileNav('services'); return false;">Our Services</a></li>
+    <li><a href="#" onclick="mobileNav('menu'); return false;">Our Menu</a></li>
+    <li><a href="#" onclick="mobileNav('training'); return false;">Training</a></li>
+    <li><a href="#" onclick="mobileNav('contact'); return false;">Contact Us</a></li>
+  </ul>
+  <a href="#" class="mobile-order" onclick="closeMobileNav(); openOrder(); return false;">✦ Order Now</a>
+</div>
+
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">✦ Excellence On Every Plate ✦</p>
+      <h1>Where <em>Flavour</em><br>Meets Occasion</h1>
+      <p>We craft unforgettable culinary experiences — from intimate celebrations to grand luxury events across Port Harcourt and beyond.</p>
+      <div class="hero-btns">
+        <button class="btn btn-gold" onclick="showPage('menu')">Explore Our Menu</button>
+        <button class="btn btn-outline" onclick="openOrder()">Order Now</button>
+      </div>
+    </div>
+  </div>
+
+  <section style="background: var(--charcoal);">
+    <div class="max-w">
+      <div class="section-header centered">
+        <p class="section-label">Why Choose Us</p>
+        <h2 class="section-title">Crafted With Passion,<br>Served With Grace</h2>
+        <div class="divider" style="margin: 1rem auto;"></div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🍽️</div>
+          <h3>Luxury Event Catering</h3>
+          <p>Premium multi-course dining for weddings, corporate events, and galas — flawlessly executed every time.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎁</div>
+          <h3>Surprise Food Trays</h3>
+          <p>Delight your guests with beautifully curated surprise food trays crafted for any occasion.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👨‍🍳</div>
+          <h3>Culinary School</h3>
+          <p>Learn professional cooking techniques from our expert chefs through hands-on training programmes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🍢</div>
+          <h3>Small Chops</h3>
+          <p>Exquisite bite-sized delights — puff puff, samosa, spring rolls and more for every gathering.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--charcoal-mid);">
+    <div class="max-w" style="text-align: center;">
+      <p class="section-label">Our Impact</p>
+      <h2 class="section-title">Trusted By Hundreds</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem; margin-top: 3rem;">
+        <div class="stat"><div class="num">500+</div><div class="label">Events Catered</div></div>
+        <div class="stat"><div class="num">12+</div><div class="label">Years of Experience</div></div>
+        <div class="stat"><div class="num">98%</div><div class="label">Client Satisfaction</div></div>
+        <div class="stat"><div class="num">200+</div><div class="label">Recipes Mastered</div></div>
+      </div>
+      <div style="margin-top: 3rem;">
+        <button class="btn btn-gold" onclick="showPage('contact')">Get In Touch</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ ABOUT PAGE ═══════════════ -->
+<div id="page-about" class="page">
+  <section style="background: var(--charcoal); padding-top: 5rem;">
+    <div class="max-w">
+      <div class="about-grid">
+        <div>
+          <p class="section-label">Our Story</p>
+          <h2 class="section-title">Born From a Love<br>of <em style="font-family:'Playfair Display',serif; font-style:italic; color:var(--gold)">Great Food</em></h2>
+          <div class="divider"></div>
+          <p style="color: var(--text-muted); line-height: 1.8; margin-top: 1.5rem; font-size: 0.95rem;">
+            LuxeFeast Catering was born in Port Harcourt from a deep passion for authentic Nigerian and continental cuisine. We started as a small family-run kitchen and have grown into one of the most trusted catering brands in Rivers State.
+          </p>
+          <p style="color: var(--text-muted); line-height: 1.8; margin-top: 1rem; font-size: 0.95rem;">
+            Our team of professional chefs blends traditional Nigerian flavours with modern culinary techniques to deliver dining experiences that are both familiar and extraordinary. Every dish we serve tells a story of culture, care, and craftsmanship.
+          </p>
+          <p style="color: var(--text-muted); line-height: 1.8; margin-top: 1rem; font-size: 0.95rem;">
+            We believe that great food is the centrepiece of every celebration. Whether you're hosting an intimate dinner or a grand event for thousands, our team will ensure your guests leave with full hearts and satisfied palates.
+          </p>
+          <div class="about-stats">
+            <div class="stat"><div class="num">500+</div><div class="label">Events Catered</div></div>
+            <div class="stat"><div class="num">12+</div><div class="label">Years Experience</div></div>
+            <div class="stat"><div class="num">30+</div><div class="label">Expert Chefs</div></div>
+            <div class="stat"><div class="num">200+</div><div class="label">Happy Clients</div></div>
+          </div>
+        </div>
+        <div class="about-img"></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--charcoal-mid);">
+    <div class="max-w">
+      <div class="section-header centered">
+        <p class="section-label">Our Values</p>
+        <h2 class="section-title">What Drives Us</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem;">
+        <div class="feature-card" style="text-align:left;">
+          <div class="feature-icon">🌿</div>
+          <h3>Fresh Ingredients</h3>
+          <p>We source only the freshest, highest-quality local and imported ingredients for every dish we prepare.</p>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+          <div class="feature-icon">⏱️</div>
+          <h3>Punctuality</h3>
+          <p>We understand timing is everything at events. Our team prides itself on meticulous scheduling and on-time delivery.</p>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+          <div class="feature-icon">🤝</div>
+          <h3>Personalisation</h3>
+          <p>Every client is unique. We tailor our menu and service to your specific vision, dietary needs, and cultural preferences.</p>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+          <div class="feature-icon">🏆</div>
+          <h3>Excellence</h3>
+          <p>From presentation to taste, we hold ourselves to the highest standards of culinary and service excellence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ SERVICES PAGE ═══════════════ -->
+<div id="page-services" class="page">
+  <section style="background: var(--charcoal); padding-top: 5rem;">
+    <div class="max-w">
+      <div class="section-header">
+        <p class="section-label">What We Offer</p>
+        <h2 class="section-title">Our Services</h2>
+        <div class="divider"></div>
+        <p class="section-sub">From grand luxury events to intimate gatherings, our comprehensive catering services are designed to exceed your expectations.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80');"></div>
+          <div class="service-body">
+            <h3>Luxury Event Catering</h3>
+            <p>We deliver premium, multi-course dining experiences for weddings, corporate galas, anniversaries, birthdays, and any milestone occasion. Our professional team handles everything from setup to service with absolute precision and elegance. We cater for events of all sizes — from 50 to 5,000+ guests.</p>
+            <span class="service-tag">Signature Service</span>
+            <div style="margin-top: 1.5rem;">
+              <button class="btn btn-gold" onclick="openOrder()" style="padding: 0.65rem 1.4rem; font-size: 0.82rem;">Book This Service</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?w=600&q=80');"></div>
+          <div class="service-body">
+            <h3>Surprise Food Tray</h3>
+            <p>Surprise your loved ones with our beautifully arranged food trays — perfect for birthdays, anniversaries, proposals, graduations, and special moments. Each tray is custom-curated with a stunning selection of meals, small chops, and treats, artfully presented to create an unforgettable experience.</p>
+            <span class="service-tag">Popular</span>
+            <div style="margin-top: 1.5rem;">
+              <button class="btn btn-gold" onclick="openOrder()" style="padding: 0.65rem 1.4rem; font-size: 0.82rem;">Order a Tray</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80');"></div>
+          <div class="service-body">
+            <h3>Culinary School</h3>
+            <p>Our LuxeFeast Culinary School offers professional-grade training for aspiring chefs, food entrepreneurs, and cooking enthusiasts. Learn authentic Nigerian cuisine, continental dishes, pastry arts, small chops mastery, and food business management from our expert culinary instructors.</p>
+            <span class="service-tag">Enrol Now</span>
+            <div style="margin-top: 1.5rem;">
+              <button class="btn btn-gold" onclick="showPage('training')" style="padding: 0.65rem 1.4rem; font-size: 0.82rem;">Learn More</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=600&q=80');"></div>
+          <div class="service-body">
+            <h3>Small Chops</h3>
+            <p>Our legendary small chops are the life of every party. From crispy puff puff and golden spring rolls to mini samosas, chicken sticks, fried fish, peppered gizzard, and prawn rolls — all made fresh to order. Available in packs and platters for events of all sizes.</p>
+            <span class="service-tag">Fan Favourite</span>
+            <div style="margin-top: 1.5rem;">
+              <button class="btn btn-gold" onclick="showPage('menu')" style="padding: 0.65rem 1.4rem; font-size: 0.82rem;">See Menu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ MENU PAGE ═══════════════ -->
+<div id="page-menu" class="page menu-page">
+  <section style="padding-top: 5rem; background: var(--charcoal);">
+    <div class="max-w">
+      <div class="section-header">
+        <p class="section-label">Curated With Care</p>
+        <h2 class="section-title">Our Full Menu</h2>
+        <div class="divider"></div>
+        <p class="section-sub">Every item is freshly prepared with premium ingredients. Click "Order" on any item to place your order.</p>
+      </div>
+
+      <!-- SECTION 1: MINI EVENT PACKAGES -->
+      <div class="menu-section">
+        <p class="section-label" style="font-size: 0.68rem;">Section 1</p>
+        <h3 style="font-family:'Playfair Display',serif; font-size: 1.8rem; color: var(--cream); margin-bottom: 0.5rem;">Mini Event Packages</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 2.5rem;">Perfect for intimate gatherings, small parties, and office events.</p>
+        <div class="menu-cards">
+          <div class="menu-card">
+            <span class="menu-card-badge">Silver Package</span>
+            <h4>Silver Mini Event</h4>
+            <p class="price">₦45,000</p>
+            <ul>
+              <li>Jollof or Fried Rice (serves 20)</li>
+              <li>Grilled Chicken (20 pieces)</li>
+              <li>Small Chops Platter</li>
+              <li>Soft Drinks & Water</li>
+              <li>Basic Table Setup</li>
+              <li>Service Staff (1 person)</li>
+            </ul>
+            <button class="order-btn" onclick="openOrder('Silver Mini Event Package')">Order This Package</button>
+          </div>
+          <div class="menu-card" style="border-color: rgba(201,168,76,0.5);">
+            <span class="menu-card-badge" style="background: rgba(201,168,76,0.3);">Gold Package ✦ Most Popular</span>
+            <h4>Gold Mini Event</h4>
+            <p class="price">₦85,000</p>
+            <ul>
+              <li>Jollof, Fried & White Rice (serves 40)</li>
+              <li>Grilled & Fried Chicken (40 pieces)</li>
+              <li>Premium Small Chops Platter</li>
+              <li>Peppered Assorted Meat</li>
+              <li>Soft Drinks, Juice & Water</li>
+              <li>Elegant Table Setup</li>
+              <li>Service Staff (2 persons)</li>
+            </ul>
+            <button class="order-btn" onclick="openOrder('Gold Mini Event Package')">Order This Package</button>
+          </div>
+          <div class="menu-card">
+            <span class="menu-card-badge">Platinum Package</span>
+            <h4>Platinum Mini Event</h4>
+            <p class="price">₦145,000</p>
+            <ul>
+              <li>Full Rice Selection (serves 60)</li>
+              <li>Grilled, Fried & Peppered Chicken</li>
+              <li>Seafood Platter</li>
+              <li>Premium Small Chops & Canapés</li>
+              <li>Peppered Assorted Meat & Fish</li>
+              <li>Drinks Package (Drinks + Wine)</li>
+              <li>Full Table Décor & Linen</li>
+              <li>Service Staff (3 persons)</li>
+              <li>Dessert Selection</li>
+            </ul>
+            <button class="order-btn" onclick="openOrder('Platinum Mini Event Package')">Order This Package</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: SMALL CHOPS -->
+      <div class="menu-section">
+        <p class="section-label" style="font-size: 0.68rem;">Section 2</p>
+        <h3 style="font-family:'Playfair Display',serif; font-size: 1.8rem; color: var(--cream); margin-bottom: 0.5rem;">Small Chops Packs & Platters</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 2.5rem;">Made fresh to order. Perfect for events, lounges, and celebrations.</p>
+        <div class="menu-cards">
+          <div class="menu-card">
+            <span class="menu-card-badge">Starter Pack</span>
+            <h4>Starter Pack (50 pcs)</h4>
+            <p class="price">₦8,000</p>
+            <ul>
+              <li>Puff Puff (20 pcs)</li>
+              <li>Mini Spring Rolls (15 pcs)</li>
+              <li>Mini Samosa (15 pcs)</li>
+              <li>Dipping Sauce Included</li>
+            </ul>
+            <button class="order-btn" onclick="openOrder('Small Chops Starter Pack')">Order Now</button>
+          </div>
+          <div class="menu-card">
+            <span class="menu-card-badge">Classic Pack</span>
+            <h4>Classic Pack (100 pcs)</h4>
+            <p class="price">₦15,000</p>
+            <ul>
+              <li>Puff Puff (30 pcs)</li>
+              <li>Spring Rolls (25 pcs)</li>
+              <li>Samosa (25 pcs)</li>
+              <li>Chicken Sticks (20 pcs)</li>
+              <li>2 Dipping Sauces</li>
+            </ul>
+            <button class="order-btn" onclick="openOrder('Small Chops Classic Pack')">Order Now</button>
+          </div>
+          <div class="menu-card" style="border-color: rgba(201,168,76,0.5);">
+            <span class="menu-card-badge" style="background:rgba(201,168,76,0.3);">Premium Pack ✦</span>
+            <h4>Premium Pack (150 pcs)</h4>
+            <p class="price">₦25,000</p>
+            <ul>
+              <li>Puff Puff (40 pcs)</li>
+              <li>Spring Rolls (35 pcs)</li>
+              <li>Samosa (30 pcs)</li>
+              <li>Chicken Sticks (25 pcs)</li>
+              <li>Prawn Rolls (20 pcs)</li>
+              <li>3 Premium Sauces</li>
+            </ul>
+            <button class="order-btn" onclick="openOrder('Small Chops Premium Pack')">Order Now</button>
+          </div>
+          <div class="menu-card">
+            <span class="menu-card-badge">Deluxe Platter</span>
+            <h4>Deluxe Platter (200 pcs)</h4>
+            <p class="price">₦38,000</p>
+            <ul>
+              <li>Full Small Chops Selection</li>
+              <li>Peppered Gizzard (50 pcs)</li>
+              <li>Fish Rolls (20 pcs)</li>
+              <li>Prawn Rolls (20 pcs)</li>
+              <li>Cocktail Sausages (30 pcs)</li>
+              <li>4 Signature Dips</li>
+            </ul>
+            <button class="order-btn" onclick="openOrder('Small Chops Deluxe Platter')">Order Now</button>
+          </div>
+          <div class="menu-card">
+            <span class="menu-card-badge">Grand Platter</span>
+            <h4>Grand Event Platter (300 pcs)</h4>
+            <p class="price">₦55,000</p>
+            <ul>
+              <li>All Deluxe items</li>
+              <li>Mini Brochettes (30 pcs)</li>
+              <li>Crab Balls (20 pcs)</li>
+              <li>Canapés Selection (40 pcs)</li>
+              <li>Full Sauce & Dip Bar</li>
+              <li>Garnish & Presentation Setup</li>
+            </ul>
+            <button class="order-btn" onclick="openOrder('Small Chops Grand Platter')">Order Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: SEAFOOD BOIL -->
+      <div class="menu-section">
+        <p class="section-label" style="font-size: 0.68rem;">Section 3</p>
+        <h3 style="font-family:'Playfair Display',serif; font-size: 1.8rem; color: var(--cream); margin-bottom: 0.5rem;">Seafood Boil</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 2.5rem;">Fresh seafood, boiled in our signature spiced broth.</p>
+        <div class="menu-cards" style="max-width: 720px;">
+          <div class="menu-card">
+            <span class="menu-card-badge">For 2–4 Persons</span>
+            <h4>Seafood Boil – Classic</h4>
+            <p class="price">₦22,000</p>
+            <ul>
+              <li>Tiger Prawns (500g)</li>
+              <li>Snow Crab Legs (300g)</li>
+              <li>Clams & Mussels (200g)</li>
+              <li>Corn on the Cob (2 pieces)</li>
+              <li>Baby Potatoes</li>
+              <li>Signature Cajun Butter Sauce</li>
+              <li>Garlic Bread Rolls</li>
+            </ul>
+            <button class="order-btn" onclick="openOrder('Seafood Boil Classic')">Order Now</button>
+          </div>
+          <div class="menu-card" style="border-color: rgba(201,168,76,0.5);">
+            <span class="menu-card-badge" style="background:rgba(201,168,76,0.3);">For 6–10 Persons ✦</span>
+            <h4>Seafood Boil – Grand Feast</h4>
+            <p class="price">₦55,000</p>
+            <ul>
+              <li>Tiger Prawns (1.2kg)</li>
+              <li>Snow Crab Legs (800g)</li>
+              <li>Lobster Tails (2 pieces)</li>
+              <li>Clams, Mussels & Scallops (500g)</li>
+              <li>Corn, Potatoes & Sausages</li>
+              <li>Two Signature Sauces</li>
+              <li>Artisan Bread & Lemon Butter</li>
+              <li>Shrimp Cocktail Starter</li>
+            </ul>
+            <button class="order-btn" onclick="openOrder('Seafood Boil Grand Feast')">Order Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: LUNCH PACK COMBOS -->
+      <div class="menu-section">
+        <p class="section-label" style="font-size: 0.68rem;">Section 4</p>
+        <h3 style="font-family:'Playfair Display',serif; font-size: 1.8rem; color: var(--cream); margin-bottom: 0.5rem;">Lunch Pack Combos</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.5rem;">20 delicious combos for individuals, offices, and bulk orders. Each pack includes a drink & side.</p>
+
+        <!-- Packs A -->
+        <p style="font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin: 2rem 0 1rem;">Standard Combos — from ₦2,500 per pack</p>
+        <div class="combos-grid">
+          <div class="combo-item"><span class="combo-num">C01</span>Jollof Rice + Fried Chicken + Coleslaw</div>
+          <div class="combo-item"><span class="combo-num">C02</span>Fried Rice + Peppered Turkey + Plantain</div>
+          <div class="combo-item"><span class="combo-num">C03</span>White Rice + Banga Soup + Catfish</div>
+          <div class="combo-item"><span class="combo-num">C04</span>Ofada Rice + Ayamase Sauce + Assorted Beef</div>
+          <div class="combo-item"><span class="combo-num">C05</span>Pasta + Grilled Chicken + Garden Salad</div>
+          <div class="combo-item"><span class="combo-num">C06</span>Egusi Soup + Semo + Beef & Fish</div>
+          <div class="combo-item"><span class="combo-num">C07</span>Ofe Onugbu + Fufu + Smoked Fish</div>
+          <div class="combo-item"><span class="combo-num">C08</span>Oha Soup + Pounded Yam + Assorted</div>
+          <div class="combo-item"><span class="combo-num">C09</span>Jollof Spaghetti + Fried Fish + Fried Plantain</div>
+          <div class="combo-item"><span class="combo-num">C10</span>Native Rice + Bitterleaf Soup + Oxtail</div>
+        </div>
+
+        <!-- Packs B -->
+        <p style="font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin: 2rem 0 1rem;">Premium Combos — from ₦3,500 per pack</p>
+        <div class="combos-grid">
+          <div class="combo-item"><span class="combo-num">C11</span>Coconut Rice + Seafood Stew + Tiger Prawns</div>
+          <div class="combo-item"><span class="combo-num">C12</span>Mixed Fried Rice + Lobster + Stir-Fry Veg</div>
+          <div class="combo-item"><span class="combo-num">C13</span>Jollof Rice + Peppered Whole Fish + Plantain</div>
+          <div class="combo-item"><span class="combo-num">C14</span>Chips + BBQ Ribs + Coleslaw & Sauce</div>
+          <div class="combo-item"><span class="combo-num">C15</span>Noodles + Stir-Fry Chicken + Spring Rolls</div>
+          <div class="combo-item"><span class="combo-num">C16</span>Edikaikong + Eba + Periwinkle & Fish</div>
+          <div class="combo-item"><span class="combo-num">C17</span>Fried Yam + Peppered Gizzard + Egg Sauce</div>
+          <div class="combo-item"><span class="combo-num">C18</span>Moi Moi + Jollof Rice + Grilled Chicken</div>
+          <div class="combo-item"><span class="combo-num">C19</span>Vegetable Fried Rice + Tofu + Prawn Chips</div>
+          <div class="combo-item"><span class="combo-num">C20</span>Pounded Yam + Ofe Akwu + Assorted Seafood</div>
+        </div>
+        <div style="margin-top: 2rem;">
+          <button class="btn btn-gold" onclick="openOrder('Lunch Pack Combo')">Order Lunch Packs</button>
+        </div>
+      </div>
+
+      <!-- SECTION 5: MEALS IN BULK -->
+      <div class="menu-section">
+        <p class="section-label" style="font-size: 0.68rem;">Section 5</p>
+        <h3 style="font-family:'Playfair Display',serif; font-size: 1.8rem; color: var(--cream); margin-bottom: 0.5rem;">Meals in Bulk</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 2.5rem;">Large-scale cooking for events, feeding programmes, and corporate orders. Minimum 50 portions.</p>
+        <div class="bulk-grid">
+          <div class="bulk-card">
+            <div class="bulk-header">
+              <h4>🍚 Rice Package</h4>
+              <span>All rice varieties — priced per 50 portions</span>
+            </div>
+            <div class="bulk-body">
+              <ul>
+                <li>Party Jollof Rice (with smoky base)</li>
+                <li>Nigerian Fried Rice</li>
+                <li>White Rice (plain or coconut)</li>
+                <li>Ofada Rice (with Ayamase sauce)</li>
+                <li>Native / Concoction Rice</li>
+                <li>Coconut Jollof Rice</li>
+                <li>Tomato Fried Rice</li>
+                <li>Vegetable Rice</li>
+              </ul>
+              <button class="order-btn" onclick="openOrder('Bulk Rice Package')" style="margin-top:1.5rem;">Order Bulk Rice</button>
+            </div>
+          </div>
+          <div class="bulk-card">
+            <div class="bulk-header">
+              <h4>🍲 Stew & Sauce Package</h4>
+              <span>Nigerian stews & sauces — priced per large pot</span>
+            </div>
+            <div class="bulk-body">
+              <ul>
+                <li>Nigerian Party Tomato Stew</li>
+                <li>Beef & Chicken Stew</li>
+                <li>Pepper Soup Base (for meat or fish)</li>
+                <li>Ayamase (Designer Stew)</li>
+                <li>Egg Sauce</li>
+                <li>Garden Egg Stew</li>
+                <li>Fish Stew (fresh or smoked)</li>
+                <li>Ogiri Stew (Traditional)</li>
+              </ul>
+              <button class="order-btn" onclick="openOrder('Bulk Stew & Sauce Package')" style="margin-top:1.5rem;">Order Bulk Stew</button>
+            </div>
+          </div>
+          <div class="bulk-card">
+            <div class="bulk-header">
+              <h4>🍜 Soups Package</h4>
+              <span>Traditional Nigerian soups — priced per large pot</span>
+            </div>
+            <div class="bulk-body">
+              <ul>
+                <li>Egusi Soup (grounded or whole seed)</li>
+                <li>Bitterleaf (Ofe Onugbu)</li>
+                <li>Oha (Ora) Soup</li>
+                <li>Edikaikong (Vegetable Soup)</li>
+                <li>Banga Soup (Ofe Akwu)</li>
+                <li>Ogbono Soup</li>
+                <li>Afang Soup</li>
+                <li>Ofe Owerri</li>
+                <li>Fisherman's Pepper Soup</li>
+              </ul>
+              <button class="order-btn" onclick="openOrder('Bulk Soups Package')" style="margin-top:1.5rem;">Order Bulk Soups</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ TRAINING PAGE ═══════════════ -->
+<div id="page-training" class="page">
+  <div class="training-hero">
+    <div style="max-width: 700px; margin: 0 auto;">
+      <p class="section-label" style="margin-bottom: 1rem;">LuxeFeast Culinary School</p>
+      <h2 style="font-family:'Playfair Display',serif; font-size: clamp(2rem,5vw,3.5rem); color: var(--white); line-height: 1.1; margin-bottom: 1.25rem;">Master the Art of<br><em style="color:var(--gold)">Nigerian Cuisine</em></h2>
+      <p style="font-size: 1rem; color: rgba(251,247,239,0.75); line-height: 1.7; max-width: 540px; margin: 0 auto 2rem;">Learn directly from professional chefs with over a decade of experience. Whether you're a complete beginner or a seasoned cook looking to level up, our training programme has something for you.</p>
+      <button class="btn btn-gold" onclick="showPage('contact')">Enrol Now</button>
+    </div>
+  </div>
+
+  <section style="background: var(--charcoal);">
+    <div class="max-w">
+      <div class="section-header centered">
+        <p class="section-label">Curriculum Overview</p>
+        <h2 class="section-title">What You Will Learn</h2>
+        <div class="divider" style="margin: 1rem auto;"></div>
+        <p class="section-sub" style="max-width: 600px; margin: 0 auto;">Our hands-on curriculum is built around real-world kitchen skills, food business knowledge, and creative culinary expression.</p>
+      </div>
+
+      <div class="training-modules">
+        <div class="module-card">
+          <div class="module-num">01</div>
+          <div>
+            <h4>Nigerian Cuisine Fundamentals</h4>
+            <p>Master authentic Nigerian soups, stews, and rice dishes — from Jollof and Egusi to Ofe Akwu, Afang, and Edikaikong. Learn the techniques behind the flavours and how to cook at scale.</p>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="module-num">02</div>
+          <div>
+            <h4>Small Chops Mastery</h4>
+            <p>Deep-dive into the art of perfect small chops: puff puff, spring rolls, samosa, fish rolls, prawn rolls, sausage rolls, and more. Learn battering, frying, seasoning, and presentation techniques used at professional events.</p>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="module-num">03</div>
+          <div>
+            <h4>Continental Dishes</h4>
+            <p>Expand your palate and repertoire with continental cooking — pasta, grilled meats, salads, soups, and side dishes. Learn how to combine continental flavours with African touches for a unique menu identity.</p>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="module-num">04</div>
+          <div>
+            <h4>Pastry & Baking Arts</h4>
+            <p>From chin chin and cake to croissants and bread, our pastry module covers dough-making, baking techniques, decoration, and confectionery. Ideal for those looking to start or grow a pastry business.</p>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="module-num">05</div>
+          <div>
+            <h4>Seafood Preparation & Cooking</h4>
+            <p>Learn how to clean, season, and cook various seafood — prawns, crab, lobster, fish varieties, and molluscs. Covers grilling, steaming, frying, and our famous seafood boil technique.</p>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="module-num">06</div>
+          <div>
+            <h4>Food Business & Entrepreneurship</h4>
+            <p>Turn your culinary skills into a thriving business. This module covers pricing and costing, marketing your food brand on social media, packaging and branding, catering logistics, client management, and growing your customer base.</p>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="module-num">07</div>
+          <div>
+            <h4>Food Presentation & Styling</h4>
+            <p>Learn the art of plating, garnishing, and food photography. Understand how presentation elevates perceived value and drives sales, from Instagram-worthy food trays to elegant event setups.</p>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="module-num">08</div>
+          <div>
+            <h4>Kitchen Safety & Hygiene</h4>
+            <p>Master food safety standards, proper storage, cross-contamination prevention, kitchen organisation, and hygiene protocols. Essential knowledge for anyone handling food professionally.</p>
+          </div>
+        </div>
+        <div class="module-card">
+          <div class="module-num">09</div>
+          <div>
+            <h4>Bulk Cooking & Event Catering</h4>
+            <p>Learn how to cook for large crowds without sacrificing quality — timing, quantity management, equipment use, staffing, and coordination. Real-world experience gained through live event assignments.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="training-cta">
+        <div>
+          <h3>Ready to Start Your<br>Culinary Journey?</h3>
+          <p>Enrolment is ongoing. Classes are held weekdays and weekends. Certificates are awarded upon completion. Limited slots available.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <button class="btn btn-gold" onclick="showPage('contact')">Enrol Now</button>
+          <button class="btn btn-outline" onclick="openOrder('Culinary School Enquiry')">Enquire via WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ CONTACT PAGE ═══════════════ -->
+<div id="page-contact" class="page">
+  <section style="background: var(--charcoal); padding-top: 5rem;">
+    <div class="max-w">
+      <div class="section-header">
+        <p class="section-label">Reach Us</p>
+        <h2 class="section-title">Contact Us</h2>
+        <div class="divider"></div>
+        <p class="section-sub">We'd love to hear from you — whether you're planning an event, placing an order, or enquiring about training.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Get In Touch</h3>
+          <p>Our team is available Monday – Saturday, 8am – 7pm. Reach us through any of the channels below or fill the form to send us a message directly.</p>
+
+          <div class="contact-detail">
+            <div class="icon">📍</div>
+            <div>
+              <div class="cd-label">Address</div>
+              <div class="cd-val">Port Harcourt, Rivers State, Nigeria</div>
+            </div>
+          </div>
+          <div class="contact-detail" style="cursor:pointer;" onclick="window.open('https://wa.me/2348000000000')">
+            <div class="icon">📱</div>
+            <div>
+              <div class="cd-label">WhatsApp / Phone</div>
+              <div class="cd-val" style="color: #25D366;">+234 800 000 0000</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="icon">✉️</div>
+            <div>
+              <div class="cd-label">Email</div>
+              <div class="cd-val">hello@luxefeastcatering.com</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="icon">⏰</div>
+            <div>
+              <div class="cd-label">Working Hours</div>
+              <div class="cd-val">Mon – Sat: 8:00 AM – 7:00 PM</div>
+            </div>
+          </div>
+
+          <h3 style="margin-top: 2.5rem; font-size: 1.1rem;">Follow Us</h3>
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              Instagram
+            </a>
+            <a href="https://facebook.com" target="_blank" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              Facebook
+            </a>
+            <a href="https://tiktok.com" target="_blank" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+              TikTok
+            </a>
+            <a href="https://twitter.com" target="_blank" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+              Twitter / X
+            </a>
+            <a href="https://wa.me/2348000000000" target="_blank" class="social-link" style="border-color: rgba(37,211,102,0.3); color: #25D366;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h3>Send Us a Message</h3>
+          <p class="form-sub">Fill the form below and we'll respond within 24 hours.</p>
+          <!-- ⚠️ Replace YOUR_FORMSPREE_ID below with your code from formspree.io/new -->
+          <form id="contact-form-inner" onsubmit="submitContactForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" name="first_name" id="cf-fname" placeholder="John" required>
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" name="last_name" id="cf-lname" placeholder="Doe">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" name="email" id="cf-email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" name="phone" id="cf-phone" placeholder="+234 800 000 0000">
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <select name="subject" id="cf-subject">
+                <option value="">Select a subject</option>
+                <option>Event Catering Enquiry</option>
+                <option>Order Placement</option>
+                <option>Culinary Training Enquiry</option>
+                <option>Small Chops Order</option>
+                <option>Surprise Food Tray</option>
+                <option>General Enquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea name="message" id="cf-message" placeholder="Tell us about your event, order or question..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn" id="cf-submit-btn">Send Message →</button>
+            <div class="success-msg" id="contact-success">✅ Message sent! We'll get back to you within 24 hours.</div>
+            <div class="success-msg" id="contact-error" style="background:rgba(176,58,46,0.15); border-color:rgba(176,58,46,0.4); color:#e57373;">❌ Something went wrong. Please try again or WhatsApp us directly.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ ORDER MODAL ═══════════════ -->
+<div class="modal-overlay" id="order-modal" onclick="closeOrderIfOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeOrder()">✕</button>
+    <h3>Place Your Order</h3>
+    <p class="modal-sub">Fill in your details and tap <strong style="color:var(--gold)">Send via WhatsApp</strong> — your order goes straight to us instantly.</p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="o-name" placeholder="Your Name">
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" id="o-phone" placeholder="+234 800 000 0000">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="o-email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label>What Are You Ordering?</label>
+      <select id="o-item">
+        <option value="">Select item / service</option>
+        <optgroup label="Mini Event Packages">
+          <option>Silver Mini Event Package</option>
+          <option>Gold Mini Event Package</option>
+          <option>Platinum Mini Event Package</option>
+        </optgroup>
+        <optgroup label="Small Chops">
+          <option>Small Chops Starter Pack (50 pcs)</option>
+          <option>Small Chops Classic Pack (100 pcs)</option>
+          <option>Small Chops Premium Pack (150 pcs)</option>
+          <option>Small Chops Deluxe Platter (200 pcs)</option>
+          <option>Small Chops Grand Platter (300 pcs)</option>
+        </optgroup>
+        <optgroup label="Seafood Boil">
+          <option>Seafood Boil – Classic</option>
+          <option>Seafood Boil – Grand Feast</option>
+        </optgroup>
+        <optgroup label="Lunch Packs">
+          <option>Lunch Pack Combos (Bulk)</option>
+          <option>Individual Lunch Pack</option>
+        </optgroup>
+        <optgroup label="Bulk Meals">
+          <option>Bulk Rice Package</option>
+          <option>Bulk Stew & Sauce Package</option>
+          <option>Bulk Soups Package</option>
+        </optgroup>
+        <optgroup label="Other Services">
+          <option>Luxury Event Catering</option>
+          <option>Surprise Food Tray</option>
+          <option>Culinary School Enquiry</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Event / Delivery Date</label>
+      <input type="date" id="o-date">
+    </div>
+    <div class="form-group">
+      <label>Delivery Address</label>
+      <input type="text" id="o-address" placeholder="Your delivery address in Port Harcourt">
+    </div>
+    <div class="form-group">
+      <label>Special Instructions / Quantity</label>
+      <textarea id="o-notes" placeholder="e.g. serves 50 people, no pepper, include cutlery..." style="min-height: 80px;"></textarea>
+    </div>
+    <button class="submit-btn" onclick="submitOrder()" style="background: #25D366; display:flex; align-items:center; justify-content:center; gap:10px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      Send Order via WhatsApp
+    </button>
+    <div class="success-msg" id="order-success">✅ Order received! We'll contact you shortly to confirm.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LuxeFeast <em style="font-style:italic; color: var(--cream);">Catering</em></div>
+  <p>Port Harcourt, Rivers State, Nigeria</p>
+  <p style="margin-top: 0.5rem;">hello@luxefeastcatering.com &nbsp;|&nbsp; +234 800 000 0000</p>
+  <p style="margin-top: 1.5rem; font-size: 0.78rem; color: rgba(122,114,96,0.7);">© 2025 LuxeFeast Catering. All rights reserved.</p>
+</footer>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleMobileNav() {
+    const nav = document.getElementById('mobile-nav');
+    const btn = document.getElementById('hamburger');
+    const isOpen = nav.classList.contains('open');
+    if (isOpen) { closeMobileNav(); } else {
+      nav.classList.add('open');
+      btn.classList.add('open');
+    }
+  }
+
+  function closeMobileNav() {
+    document.getElementById('mobile-nav').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+  }
+
+  function mobileNav(id) {
+    closeMobileNav();
+    showPage(id);
+  }
+
+  function openOrder(item) {
+    const modal = document.getElementById('order-modal');
+    modal.classList.add('open');
+    if (item) {
+      const sel = document.getElementById('o-item');
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text === item) { sel.selectedIndex = i; break; }
+      }
+    }
+    document.getElementById('order-success').style.display = 'none';
+  }
+
+  function closeOrder() {
+    document.getElementById('order-modal').classList.remove('open');
+  }
+
+  function closeOrderIfOutside(e) {
+    if (e.target === document.getElementById('order-modal')) closeOrder();
+  }
+
+  // ─── ORDER → WhatsApp ───
+  function submitOrder() {
+    const name    = document.getElementById('o-name').value.trim();
+    const phone   = document.getElementById('o-phone').value.trim();
+    const email   = document.getElementById('o-email').value.trim();
+    const item    = document.getElementById('o-item').value;
+    const date    = document.getElementById('o-date').value;
+    const address = document.getElementById('o-address').value.trim();
+    const notes   = document.getElementById('o-notes').value.trim();
+
+    if (!name || !phone) {
+      alert('Please enter your full name and phone number.');
+      return;
+    }
+
+    // ⚠️ Replace with your real WhatsApp number (digits only, no + or spaces)
+    const WA_NUMBER = '2349163246110';
+
+    const msg = [
+      '🍽️ *NEW ORDER – LuxeFeast Catering*',
+      '',
+      `👤 *Name:* ${name}`,
+      `📱 *Phone:* ${phone}`,
+      email   ? `📧 *Email:* ${email}` : '',
+      item    ? `🛒 *Order:* ${item}` : '',
+      date    ? `📅 *Date:* ${date}` : '',
+      address ? `📍 *Address:* ${address}` : '',
+      notes   ? `📝 *Notes:* ${notes}` : '',
+    ].filter(Boolean).join('\n');
+
+    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+    closeOrder();
+  }
+
+  // ─── CONTACT FORM → Formspree ───
+  async function submitContactForm(e) {
+    e.preventDefault();
+
+    // ⚠️ Replace YOUR_FORMSPREE_ID with your code from formspree.io/new
+    const FORMSPREE_URL = 'https://formspree.io/f/xojzwdrw';
+
+    const btn = document.getElementById('cf-submit-btn');
+    const successEl = document.getElementById('contact-success');
+    const errorEl   = document.getElementById('contact-error');
+    successEl.style.display = 'none';
+    errorEl.style.display   = 'none';
+
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    const data = {
+      first_name: document.getElementById('cf-fname').value.trim(),
+      last_name:  document.getElementById('cf-lname').value.trim(),
+      email:      document.getElementById('cf-email').value.trim(),
+      phone:      document.getElementById('cf-phone').value.trim(),
+      subject:    document.getElementById('cf-subject').value,
+      message:    document.getElementById('cf-message').value.trim(),
+    };
+
+    try {
+      const res = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data),
+      });
+
+      if (res.ok) {
+        successEl.style.display = 'block';
+        document.getElementById('contact-form-inner').reset();
+      } else {
+        errorEl.style.display = 'block';
+      }
+    } catch {
+      errorEl.style.display = 'block';
+    } finally {
+      btn.textContent = 'Send Message →';
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>
